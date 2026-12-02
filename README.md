@@ -1,150 +1,157 @@
-# Assistant documentaire intelligent — Chatbot & Génération de documents
+# Intelligent Document Assistant — Chatbot & Document Generation
 
-Ce projet de **Projet de Fin d'Année (PFA)** consiste à développer un assistant documentaire intelligent permettant aux utilisateurs d'interagir avec leurs documents à travers un chatbot et de générer des rapports structurés à partir des informations extraites des sources disponibles.
+An intelligent document assistant developed as part of a Final Year Academic Project (PFA). The application combines a conversational chatbot with document generation capabilities, enabling users to interact with their documents, retrieve relevant information, and generate structured reports based on available sources.
 
-La solution associe une interface conversationnelle React à un pipeline documentaire Python chargé du traitement, de l'indexation et de la recherche d'informations.
+The solution combines a React frontend with Python-based document processing and retrieval services.
 
-## Objectifs du projet
+## Project Objectives
 
-- Faciliter l'exploitation et la consultation de documents.
-- Permettre l'interrogation des contenus en langage naturel.
-- Fournir des réponses fondées sur les documents disponibles.
-- Générer des rapports structurés avec références aux sources.
-- Proposer une interface permettant de gérer les documents et les conversations.
+- Simplify document exploration and information retrieval.
+- Enable natural-language interaction with document collections.
+- Provide context-aware answers grounded in available sources.
+- Generate structured reports with source references.
+- Offer an intuitive interface for document and conversation management.
 
-## Fonctionnalités
+## Key Features
 
-### Gestion documentaire
-- Importation de documents PDF, Word, CSV et TXT.
-- Extraction et préparation du contenu.
-- Indexation et recherche d'informations.
-- Application de filtres sur les métadonnées.
-- Consultation d'une bibliothèque documentaire.
+### Document Management
+- Upload PDF, Word, CSV, and TXT files.
+- Extract and process document content.
+- Index documents for information retrieval.
+- Search relevant information using document metadata.
+- Manage an organized document library.
 
-### Chatbot intelligent
-- Interaction conversationnelle avec les documents.
-- Recherche d'informations pertinentes dans les sources.
-- Réponses contextualisées à partir des documents disponibles.
-- Conservation des conversations.
+### Intelligent Chatbot
+- Conversational interaction with uploaded documents.
+- Retrieval of relevant information from available sources.
+- Contextual answers grounded in document content.
+- Conversation management.
 
-### Génération de documents
-- Génération de rapports aux formats PDF, Word, CSV et TXT.
-- Présentation structurée des informations extraites.
-- Références aux documents sources.
-- Prévisualisation et consultation des fichiers générés.
+### Document Generation
+- Generate reports in PDF, Word, CSV, and TXT formats.
+- Organize extracted information into structured outputs.
+- Include references to source documents.
+- Preview and access generated files.
 
-## Architecture technique
+## Technical Architecture
 
-### Démonstration locale
+### Local Demo
 
-La démonstration locale permet de tester l'interface React existante avec une API Python légère.
+The local demonstration provides a lightweight environment to explore the existing application.
 
-Elle utilise :
-- React pour l'interface utilisateur.
-- Python pour le service de démonstration.
-- SQLite pour stocker les utilisateurs, documents et conversations.
-- Une recherche lexicale pour retrouver les passages pertinents.
+It includes:
+- React frontend.
+- Python demonstration API.
+- SQLite database for users, documents, and conversations.
+- Lexical search for retrieving relevant document passages.
 
-**Important :** cette démonstration utilise une génération extractive structurée. Elle ne correspond pas à la génération de rapports par un LLM.
+**Note:** The local demo uses extractive, structured report generation. It does not represent the full LLM-based production architecture.
 
-### Architecture de production
+### Production Architecture
 
-L'architecture cible repose sur plusieurs composants :
+The target production architecture is designed around several components:
 
-- Frontend React.
-- APIs de chatbot et d'orchestration.
-- Services d'importation et de stockage documentaire.
-- Docling pour le traitement documentaire.
-- VLM pour les contenus nécessitant une compréhension visuelle.
-- LightRAG pour la recherche augmentée.
-- PostgreSQL, Qdrant et Neo4j pour les composants de stockage et de recherche.
+- React frontend.
+- Chatbot and orchestration APIs.
+- Document ingestion and storage services.
+- Docling for document processing.
+- Vision-Language Models (VLMs) for visual content understanding.
+- LightRAG for retrieval-augmented generation.
+- PostgreSQL, Qdrant, and Neo4j for data storage and retrieval.
 
-Les services de production nécessitent une configuration complémentaire. Ils ne sont pas tous démarrés par la démonstration locale.
+Production components require additional configuration and are not all started by the local demo.
 
-## Technologies utilisées
+## Technology Stack
 
-| Domaine | Technologies |
+| Area | Technologies |
 |---|---|
 | Frontend | React |
 | Backend | Python |
-| Base de données de démonstration | SQLite |
-| Traitement documentaire | Docling |
-| Recherche augmentée | LightRAG |
-| Stockage et recherche | PostgreSQL, Qdrant, Neo4j |
-| Conteneurisation | Docker |
+| Demo Database | SQLite |
+| Document Processing | Docling |
+| Retrieval-Augmented Generation | LightRAG |
+| Storage and Retrieval | PostgreSQL, Qdrant, Neo4j |
+| Containerization | Docker |
 
-## Installation et lancement
+## Getting Started
 
-### Prérequis
+### Prerequisites
 
-- Python 3.11 ou supérieur.
+- Python 3.11 or higher.
 - Node.js.
 - npm.
 
-Docker, un compte cloud et une clé API ne sont pas nécessaires pour lancer la démonstration locale.
+Docker, cloud credentials, and API keys are not required to run the local demonstration.
 
-### Lancer la démonstration
+### Run the Local Demo
 
-À la racine du projet, exécuter :
+From the project root directory:
 
 ```bash
 python scripts/start_demo.py
 ```
 
-Au premier lancement, le script :
-- Crée l'environnement `.venv-demo`.
-- Installe les dépendances nécessaires à l'API de démonstration.
-- Installe les dépendances du frontend.
+On the first run, the script:
+- Creates the `.venv-demo` virtual environment.
+- Installs the demonstration API dependencies.
+- Installs the frontend dependencies.
 
-Ouvrir ensuite :
+Open the application at:
 
 ```text
 http://127.0.0.1:5173
 ```
 
-Sélectionner **Continue to local demo**, puis créer un compte depuis l'écran de connexion.
+Select **Continue to local demo**, then create an account from the login screen.
 
-Les données de démonstration sont enregistrées dans `data/demo/`.
+Demo data is stored in `data/demo/`.
 
-Pour arrêter les services, utiliser `Ctrl + C` dans le terminal.
+Press `Ctrl + C` in the terminal to stop the services.
 
-## Tester la génération documentaire
+## Testing Document Generation
 
-Des documents d'exemple sont disponibles dans :
+Sample documents are available in:
 
 ```text
 demo_assets/sample_uploads/
 ```
 
-Ils permettent de tester l'importation de fichiers PDF, Word, CSV et TXT.
+They can be used to test PDF, Word, CSV, and TXT document uploads.
 
-Exemple de requête :
+Example request:
 
 ```text
 Generate a PDF summary on ML
 ```
 
-Le système utilise les passages disponibles dans les documents indexés pour produire un rapport structuré.
+The system uses available indexed document passages to produce a structured report.
 
-Lorsqu'un sujet n'est pas présent dans les documents, aucun fichier n'est généré et l'utilisateur est informé de l'absence de données pertinentes.
+If the requested topic is not covered by the available documents, the application informs the user and does not generate an unsupported report.
 
-## Démonstration vidéo
+## Demo Recording
 
-Le projet inclut des scripts permettant d'enregistrer une démonstration de l'interface :
+The repository includes scripts for recording an application demonstration.
+
+Install Playwright:
 
 ```bash
 python -m pip install playwright
+```
+
+Run:
+
+```bash
 python scripts/record_demo.py
 ```
 
-Une version enrichie avec narration et sous-titres peut être produite avec :
+An enhanced version with narration and subtitles can be generated using:
 
 ```bash
 python -m pip install edge-tts
 python scripts/enhance_demo_video.py
 ```
 
-## Structure du repository
+## Repository Structure
 
 ```text
 PFA-document-generation/
@@ -159,16 +166,16 @@ PFA-document-generation/
 └── README.md
 ```
 
-## Sécurité
+## Security
 
-Les clés API et les identifiants doivent être conservés dans des variables d'environnement côté serveur.
+- Store API keys and credentials in environment variables.
+- Never commit passwords, API keys, or sensitive information.
+- Keep sensitive configuration on the server side.
 
-Ne jamais publier de clés API, mots de passe ou informations confidentielles dans le repository.
+## Academic Context
 
-## Contexte académique
-
-Projet réalisé dans le cadre d'un Projet de Fin d'Année (PFA), autour de l'intelligence artificielle, du traitement documentaire et de la génération de documents.
+Developed as part of a Final Year Academic Project (PFA), focusing on Artificial Intelligence, document processing, information retrieval, and automated document generation.
 
 ---
 
-**Mots-clés :** Chatbot · IA générative · RAG · Traitement documentaire · Recherche d'information · Génération de rapports · Python · React
+**Keywords:** Intelligent Chatbot · Generative AI · RAG · Document Processing · Information Retrieval · Report Generation · Python · React
